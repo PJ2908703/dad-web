@@ -1,76 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Education | Pranjit Paul</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .navbar {
-            background-color: #006a4e;
-            color: white;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .navbar .logo span {
-            font-weight: normal;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education | Pranjit Paul</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background-color: #006a4e;
+        color: white;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+    .navbar .logo span {
+        font-weight: normal;
+    }
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+    .navbar ul li {
+        margin-left: 20px;
+    }
+    .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .navbar ul li a.active {
+        text-decoration: underline;
+    }
+
+    /* Hamburger */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+    }
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+    }
+
+    /* CONTENT */
+    section.content {
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    table, th, td {
+        border: 1px solid #006a4e;
+    }
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #006a4e;
+        color: white;
+    }
+
+    ul {
+        margin: 10px 0 10px 20px;
+        padding: 0;
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #006a4e;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px) {
+        /* Navbar */
         .navbar ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background-color: #006a4e;
+            position: absolute;
+            top: 55px;
+            left: 0;
         }
         .navbar ul li {
-            margin-left: 20px;
-        }
-        .navbar ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .navbar ul li a.active {
-            text-decoration: underline;
-        }
-        section.content {
-            padding: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        table, th, td {
-            border: 1px solid #006a4e;
-        }
-        th, td {
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #006a4e;
-            color: white;
-            width: 30%;
-        }
-        footer {
-            background-color: #006a4e;
-            color: white;
+            margin: 10px 0;
             text-align: center;
-            padding: 10px;
-            margin-top: 20px;
         }
-    </style>
+        .hamburger {
+            display: flex;
+        }
+        .navbar ul.show {
+            display: flex;
+        }
+
+        /* Content */
+        section.content {
+            padding: 15px;
+        }
+
+        table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+    }
+</style>
 </head>
 <body>
 
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="logo">Explore Universe <span>– Pranjit Paul</span></div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
     <ul class="nav-links">
         <li><a href="index.html">🏠Home</a></li>
         <li><a href="info.html">Personal Info</a></li>
@@ -81,6 +147,7 @@
     </ul>
 </nav>
 
+<!-- CONTENT -->
 <section class="content">
     <h1>Educational & Professional Qualifications</h1>
     
@@ -142,9 +209,17 @@
     </ul>
 </section>
 
+<!-- FOOTER -->
 <footer>
     Explore Universe - Created by Maharudra Paul Preojit
 </footer>
+
+<script>
+function toggleMenu() {
+    const nav = document.querySelector('.navbar ul');
+    nav.classList.toggle('show');
+}
+</script>
 
 </body>
 </html>

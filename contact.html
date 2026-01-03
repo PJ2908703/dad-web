@@ -1,105 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Contact | Pranjit Paul</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .navbar {
-            background-color: #006a4e;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 20px;
-            position: relative;
-        }
-        .navbar .logo span {
-            font-weight: normal;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Pranjit Paul</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background-color: #006a4e;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        position: relative;
+    }
+    .navbar .logo span {
+        font-weight: normal;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .nav-links a.active {
+        text-decoration: underline;
+    }
+
+    /* Hamburger button */
+    .menu-btn {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    /* CONTACT CONTENT */
+    .contact-container {
+        padding: 20px;
+    }
+    .contact-container h1 {
+        margin-bottom: 20px;
+        color: #006a4e;
+        text-align: center;
+    }
+    .contact-container p {
+        margin: 10px 0;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .contact-container a {
+        color: #006a4e;
+        text-decoration: none;
+    }
+    .contact-container a:hover {
+        text-decoration: underline;
+    }
+    .blue-text {
+        color: #006a4e;
+        font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #006a4e;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        /* Navbar */
         .nav-links {
+            display: none;
+            flex-direction: column;
+            background-color: #006a4e;
+            position: absolute;
+            top: 55px;
+            right: 20px;
+            width: 200px;
+            padding: 10px;
+            border-radius: 5px;
+            gap: 10px;
+        }
+        .nav-links.show {
             display: flex;
-            gap: 20px;
-        }
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .nav-links a.active {
-            text-decoration: underline;
         }
         .menu-btn {
-            display: none;
-            font-size: 24px;
-            cursor: pointer;
+            display: block;
         }
 
-        /* Mobile menu */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                background-color: #006a4e;
-                position: absolute;
-                top: 50px;
-                right: 20px;
-                width: 200px;
-                padding: 10px;
-                border-radius: 5px;
-            }
-            .nav-links.show {
-                display: flex;
-            }
-            .menu-btn {
-                display: block;
-            }
-        }
-
+        /* Contact container */
         .contact-container {
-            padding: 20px;
-        }
-        .contact-container h1 {
-            margin-bottom: 20px;
-            color: #006a4e;
+            padding: 15px;
         }
         .contact-container p {
-            margin: 10px 0;
-            font-size: 16px;
+            font-size: 15px;
         }
-        .contact-container a {
-            color: #006a4e;
-            text-decoration: none;
-        }
-        .contact-container a:hover {
-            text-decoration: underline;
-        }
-        .blue-text {
-            color: #006a4e;
-            font-weight: bold;
-        }
-
-        footer {
-            background-color: #006a4e;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            margin-top: 20px;
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
 
 <!-- NAVBAR -->
 <nav class="navbar">
-    <div class="logo">
-        Explore Universe <span>– Pranjit Paul</span>
-    </div>
+    <div class="logo">Explore Universe <span>– Pranjit Paul</span></div>
     <div class="menu-btn" onclick="toggleMenu()">☰</div>
     <div class="nav-links" id="navLinks">
         <a href="index.html">🏠Home</a>
@@ -148,3 +165,4 @@ function toggleMenu() {
 
 </body>
 </html>
+

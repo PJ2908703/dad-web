@@ -1,86 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Skills | Pranjit Paul</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .navbar {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Pranjit Paul</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background-color: #006a4e;
+        color: white;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+    .navbar .logo span {
+        font-weight: normal;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .nav-links a.active {
+        text-decoration: underline;
+    }
+
+    /* Hamburger menu */
+    .menu-btn {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    /* CONTENT */
+    section.content {
+        padding: 20px;
+    }
+
+    ul {
+        margin: 10px 0 10px 20px;
+        padding: 0;
+    }
+    ul li {
+        margin-bottom: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #006a4e;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+            flex-direction: column;
             background-color: #006a4e;
-            color: white;
-            padding: 10px 20px;
+            position: absolute;
+            top: 55px;
+            right: 20px;
+            width: 200px;
+            padding: 10px;
+            border-radius: 5px;
+            gap: 10px;
+        }
+        .nav-links.show {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
-        .navbar .logo span {
-            font-weight: normal;
-        }
-        .navbar ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
-        .navbar ul li {
-            margin-left: 20px;
-        }
-        .navbar ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .navbar ul li a.active {
-            text-decoration: underline;
+        .menu-btn {
+            display: block;
         }
         section.content {
-            padding: 20px;
+            padding: 15px;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        table, th, td {
-            border: 1px solid #006a4e;
-        }
-        th, td {
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #006a4e;
-            color: white;
-            width: 30%;
-        }
-        footer {
-            background-color: #006a4e;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            margin-top: 20px;
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
 
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="logo">Explore Universe <span>– Pranjit Paul</span></div>
-    <ul class="nav-links">
-    <li><a href="index.html">🏠Home</a></li>
-    <li><a href="info.html">Personal Info</a></li>
-    <li><a href="education.html" class="active">Education</a></li>
-    <li><a href="experience.html">Experience</a></li>
-    <li><a href="skills.html">Skills</a></li>
-    <li><a href="contact.html">Contact</a></li>
-</ul>
-
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">🏠Home</a>
+        <a href="info.html">Personal Info</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="contact.html">Contact</a>
+    </div>
 </nav>
+
+<!-- CONTENT -->
 <section class="content">
     <h1>Skills & Expertise</h1>
     <ul>
@@ -104,10 +133,16 @@
     </ul>
 </section>
 
-
+<!-- FOOTER -->
 <footer>
     Explore Universe - Created by Maharudra Paul Preojit
 </footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
 
 </body>
 </html>
